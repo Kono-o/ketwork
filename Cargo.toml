@@ -1,0 +1,32 @@
+[package]
+name = "ketwork"
+description = "Auto-reconnecting WebSocket client that speaks protobuf (prost) messages, usable from async or plain sync code."
+keywords = ["websocket", "protobuf", "prost", "reconnect", "client"]
+categories = ["network-programming", "asynchronous"]
+readme = "README.md"
+version = "0.2.0"
+edition = "2024"
+rust-version = "1.88"
+authors = ["Kono"]
+license = "MIT"
+repository = "https://github.com/Kono-o/ketwork"
+homepage = "https://github.com/Kono-o/ketwork"
+
+[dependencies]
+tokio = { version = "1.54.2", features = ["rt", "rt-multi-thread", "sync", "time", "macros"] }
+tokio-tungstenite = "0.30.0"
+futures-util = { version = "0.3.34", default-features = false, features = ["sink", "std"] }
+prost = "0.14.6"
+
+[dev-dependencies]
+tokio = { version = "1.54.2", features = ["rt", "rt-multi-thread", "sync", "time", "macros", "net"] }
+tokio-tungstenite = "0.30.0"
+futures-util = { version = "0.3.34", default-features = false, features = ["sink", "std"] }
+prost = "0.14.6"
+
+[lints.rust]
+unsafe_code = "forbid"
+missing_docs = "warn"
+
+[lints.clippy]
+all = { level = "warn", priority = -1 }
